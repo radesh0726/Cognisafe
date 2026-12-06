@@ -1,0 +1,285 @@
+{
+  "trained_at": "2026-12-06T11:15:01+00:00",
+  "sources": [
+    "sms_uci"
+  ],
+  "classes": [
+    "legitimate",
+    "spam"
+  ],
+  "split_rows": {
+    "train": 3594,
+    "val": 770,
+    "test": 771
+  },
+  "validation_metrics_all_models": {
+    "logistic_regression": {
+      "n": 770,
+      "classes": [
+        "legitimate",
+        "spam"
+      ],
+      "accuracy": 0.9831168831168832,
+      "macro_precision": 0.9706744868035191,
+      "macro_recall": 0.9486586934769143,
+      "macro_f1": 0.959305469166067,
+      "per_class": {
+        "legitimate": {
+          "precision": 0.9868035190615836,
+          "recall": 0.9940915805022157,
+          "f1": 0.9904341427520236,
+          "support": 677
+        },
+        "spam": {
+          "precision": 0.9545454545454546,
+          "recall": 0.9032258064516129,
+          "f1": 0.9281767955801105,
+          "support": 93
+        }
+      },
+      "confusion_matrix": [
+        [
+          673,
+          4
+        ],
+        [
+          9,
+          84
+        ]
+      ],
+      "scam_vs_legitimate": {
+        "n": 770,
+        "precision": 0.9545454545454546,
+        "recall": 0.9032258064516129,
+        "f1": 0.9281767955801105,
+        "roc_auc": 0.9909150108797511,
+        "false_positive_rate": 0.005908419497784343,
+        "false_negative_rate": 0.0967741935483871,
+        "confusion_matrix": {
+          "tn": 673,
+          "fp": 4,
+          "fn": 9,
+          "tp": 84
+        }
+      }
+    },
+    "naive_bayes": {
+      "n": 770,
+      "classes": [
+        "legitimate",
+        "spam"
+      ],
+      "accuracy": 0.9792207792207792,
+      "macro_precision": 0.9407186620301374,
+      "macro_recall": 0.964994202760439,
+      "macro_f1": 0.9523986152324431,
+      "per_class": {
+        "legitimate": {
+          "precision": 0.992548435171386,
+          "recall": 0.983751846381093,
+          "f1": 0.9881305637982196,
+          "support": 677
+        },
+        "spam": {
+          "precision": 0.8888888888888888,
+          "recall": 0.946236559139785,
+          "f1": 0.9166666666666666,
+          "support": 93
+        }
+      },
+      "confusion_matrix": [
+        [
+          666,
+          11
+        ],
+        [
+          5,
+          88
+        ]
+      ],
+      "scam_vs_legitimate": {
+        "n": 770,
+        "precision": 0.8888888888888888,
+        "recall": 0.946236559139785,
+        "f1": 0.9166666666666666,
+        "roc_auc": 0.9901685170184717,
+        "false_positive_rate": 0.01624815361890694,
+        "false_negative_rate": 0.053763440860215055,
+        "confusion_matrix": {
+          "tn": 666,
+          "fp": 11,
+          "fn": 5,
+          "tp": 88
+        }
+      }
+    },
+    "linear_svm": {
+      "n": 770,
+      "classes": [
+        "legitimate",
+        "spam"
+      ],
+      "accuracy": 0.9844155844155844,
+      "macro_precision": 0.9761700408946332,
+      "macro_recall": 0.9493972459141373,
+      "macro_f1": 0.9622549019607843,
+      "per_class": {
+        "legitimate": {
+          "precision": 0.986822840409956,
+          "recall": 0.9955686853766618,
+          "f1": 0.9911764705882353,
+          "support": 677
+        },
+        "spam": {
+          "precision": 0.9655172413793104,
+          "recall": 0.9032258064516129,
+          "f1": 0.9333333333333333,
+          "support": 93
+        }
+      },
+      "confusion_matrix": [
+        [
+          674,
+          3
+        ],
+        [
+          9,
+          84
+        ]
+      ],
+      "scam_vs_legitimate": {
+        "n": 770,
+        "precision": 0.9655172413793104,
+        "recall": 0.9032258064516129,
+        "f1": 0.9333333333333333,
+        "roc_auc": 0.9920903416400629,
+        "false_positive_rate": 0.004431314623338257,
+        "false_negative_rate": 0.0967741935483871,
+        "confusion_matrix": {
+          "tn": 674,
+          "fp": 3,
+          "fn": 9,
+          "tp": 84
+        }
+      }
+    }
+  },
+  "selected_model": {
+    "name": "linear_svm",
+    "selection_rule": "highest validation macro F1",
+    "test_metrics": {
+      "n": 771,
+      "classes": [
+        "legitimate",
+        "spam"
+      ],
+      "accuracy": 0.993514915693904,
+      "macro_precision": 0.9963396778916545,
+      "macro_recall": 0.9731182795698925,
+      "macro_f1": 0.984350960660223,
+      "per_class": {
+        "legitimate": {
+          "precision": 0.9926793557833089,
+          "recall": 1.0,
+          "f1": 0.9963262307127112,
+          "support": 678
+        },
+        "spam": {
+          "precision": 1.0,
+          "recall": 0.946236559139785,
+          "f1": 0.9723756906077348,
+          "support": 93
+        }
+      },
+      "confusion_matrix": [
+        [
+          678,
+          0
+        ],
+        [
+          5,
+          88
+        ]
+      ],
+      "scam_vs_legitimate": {
+        "n": 771,
+        "precision": 1.0,
+        "recall": 0.946236559139785,
+        "f1": 0.9723756906077348,
+        "roc_auc": 0.9986360897008913,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.053763440860215055,
+        "confusion_matrix": {
+          "tn": 678,
+          "fp": 0,
+          "fn": 5,
+          "tp": 88
+        }
+      }
+    },
+    "test_by_source": {
+      "sms_uci": {
+        "n": 771,
+        "precision": 1.0,
+        "recall": 0.946236559139785,
+        "f1": 0.9723756906077348,
+        "roc_auc": 0.9986360897008913,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.053763440860215055,
+        "confusion_matrix": {
+          "tn": 678,
+          "fp": 0,
+          "fn": 5,
+          "tp": 88
+        },
+        "accuracy": 0.993514915693904
+      }
+    },
+    "majority_class_accuracy_on_test": 0.8793774319066148,
+    "top_terms_logistic_regression": {
+      "spam": [
+        {
+          "term": "numtoken",
+          "weight": 3.953883967899849
+        },
+        {
+          "term": "\u00a3",
+          "weight": 1.9809399628785538
+        },
+        {
+          "term": "!",
+          "weight": 1.7113587079110748
+        },
+        {
+          "term": "your",
+          "weight": 1.702311489034619
+        },
+        {
+          "term": "urltoken",
+          "weight": 1.669893761815174
+        },
+        {
+          "term": "free",
+          "weight": 1.5051608736581301
+        },
+        {
+          "term": "txt",
+          "weight": 1.4629644433708628
+        },
+        {
+          "term": "to numtoken",
+          "weight": 1.438534014710589
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Scores are NOT calibrated probabilities.",
+    "The default data is SMS only; it does not represent email or modern smishing well.",
+    "Test data comes from the same collection as the training data, so real-world performance can be lower."
+  ],
+  "versions": {
+    "sklearn": "1.9.1",
+    "python": "3.15.1"
+  }
+}

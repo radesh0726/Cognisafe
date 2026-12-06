@@ -6,5 +6,11 @@ __pycache__/
 datasets/*
 !datasets/README.md
 models/*
+models/*
 !models/README.md
-.pytest_cache/
+!models/url_model.joblib
+!models/text_model.joblib
+!models/url_model_metrics.json
+!models/text_model_metrics.json
+!models/README.md
+.pytest_cache/models/url_model.joblib

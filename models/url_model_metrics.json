@@ -1,0 +1,184 @@
+{
+  "trained_at": "2026-12-06T16:44:21+00:00",
+  "dataset": "PhiUSIIL Phishing URL Dataset (UCI id 967, CC BY 4.0)",
+  "split_method": "grouped by registered domain; exact-URL duplicates removed",
+  "split_rows": {
+    "train": 166000,
+    "val": 31515,
+    "test": 36689
+  },
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "num_dots",
+    "num_subdomains",
+    "num_hyphens_host",
+    "num_hyphens_url",
+    "num_digits",
+    "digit_ratio",
+    "host_digit_ratio",
+    "num_special_chars",
+    "has_ip_host",
+    "is_https",
+    "has_at_symbol",
+    "num_suspicious_keywords",
+    "is_shortener",
+    "has_punycode",
+    "has_non_ascii_host",
+    "num_query_params",
+    "path_depth",
+    "has_nonstandard_port",
+    "url_entropy",
+    "host_entropy"
+  ],
+  "validation_metrics_all_models": {
+    "logistic_regression": {
+      "n": 31515,
+      "threshold": 0.5,
+      "accuracy": 0.776360463271458,
+      "precision": 0.7983231707317073,
+      "recall": 0.47774128808611566,
+      "f1": 0.5977628124643306,
+      "roc_auc": 0.7652749252729624,
+      "false_positive_rate": 0.0643701649394249,
+      "false_negative_rate": 0.5222587119138843,
+      "confusion_matrix": {
+        "tn": 19230,
+        "fp": 1323,
+        "fn": 5725,
+        "tp": 5237
+      }
+    },
+    "random_forest": {
+      "n": 31515,
+      "threshold": 0.5,
+      "accuracy": 0.7854037759796922,
+      "precision": 0.7820771194410856,
+      "recall": 0.5310162379127896,
+      "f1": 0.632545503939147,
+      "roc_auc": 0.7666522655508239,
+      "false_positive_rate": 0.07891791952513015,
+      "false_negative_rate": 0.4689837620872104,
+      "confusion_matrix": {
+        "tn": 18931,
+        "fp": 1622,
+        "fn": 5141,
+        "tp": 5821
+      }
+    },
+    "xgboost": {
+      "n": 31515,
+      "threshold": 0.5,
+      "accuracy": 0.7876884023480882,
+      "precision": 0.8495662137829432,
+      "recall": 0.4734537493158183,
+      "f1": 0.6080487376252124,
+      "roc_auc": 0.7815214731396111,
+      "false_positive_rate": 0.04471366710455894,
+      "false_negative_rate": 0.5265462506841817,
+      "confusion_matrix": {
+        "tn": 19634,
+        "fp": 919,
+        "fn": 5772,
+        "tp": 5190
+      }
+    }
+  },
+  "selected_model": {
+    "name": "random_forest",
+    "selection_rule": "highest validation F1 (phishing = positive class)",
+    "test_metrics": {
+      "n": 36689,
+      "threshold": 0.5,
+      "accuracy": 0.8171386519120172,
+      "precision": 0.8881202290076335,
+      "recall": 0.6781009046202416,
+      "f1": 0.7690295039074603,
+      "roc_auc": 0.8456966761288057,
+      "false_positive_rate": 0.06959145316055,
+      "false_negative_rate": 0.32189909537975836,
+      "confusion_matrix": {
+        "tn": 18811,
+        "fp": 1407,
+        "fn": 5302,
+        "tp": 11169
+      }
+    },
+    "test_subgroups": {
+      "url_has_no_path": {
+        "n": 36689,
+        "threshold": 0.5,
+        "accuracy": 0.8171386519120172,
+        "precision": 0.8881202290076335,
+        "recall": 0.6781009046202416,
+        "f1": 0.7690295039074603,
+        "roc_auc": 0.8456966761288057,
+        "false_positive_rate": 0.06959145316055,
+        "false_negative_rate": 0.32189909537975836,
+        "confusion_matrix": {
+          "tn": 18811,
+          "fp": 1407,
+          "fn": 5302,
+          "tp": 11169
+        },
+        "phishing_share": 0.4489356482869525
+      }
+    },
+    "feature_importance": {
+      "kind": "importance",
+      "top": [
+        {
+          "feature": "num_subdomains",
+          "value": 0.28952983113434244
+        },
+        {
+          "feature": "url_entropy",
+          "value": 0.1406967765102117
+        },
+        {
+          "feature": "host_entropy",
+          "value": 0.09919531884252175
+        },
+        {
+          "feature": "num_dots",
+          "value": 0.09854315528447986
+        },
+        {
+          "feature": "host_digit_ratio",
+          "value": 0.06842814146348115
+        },
+        {
+          "feature": "hostname_length",
+          "value": 0.06622660066297205
+        },
+        {
+          "feature": "url_length",
+          "value": 0.06529625433059803
+        },
+        {
+          "feature": "num_digits",
+          "value": 0.06040504040685417
+        },
+        {
+          "feature": "digit_ratio",
+          "value": 0.0586968993263281
+        },
+        {
+          "feature": "num_hyphens_host",
+          "value": 0.01959474519587712
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Scores are NOT calibrated probabilities.",
+    "Test data comes from the same collection as the training data, so real-world performance can be lower.",
+    "The dataset's phishing share is far higher than real traffic; real-world precision will be lower than the test precision."
+  ],
+  "versions": {
+    "sklearn": "1.9.1",
+    "python": "3.15.1"
+  }
+}
