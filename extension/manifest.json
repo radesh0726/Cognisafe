@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "COGNISAFE Browser Guardian",
+  "version": "0.1.0",
+  "description": "Checks the sites you visit with your local COGNISAFE API and warns you about risky ones. It does not block sites.",
+  "permissions": ["tabs", "storage", "notifications"],
+  "host_permissions": ["http://127.0.0.1:8000/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_icon": "icon.png" },
+  "icons": { "128": "icon.png" }
+}

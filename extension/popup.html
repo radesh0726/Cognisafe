@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 320px; margin: 0; padding: 14px; background: #0b1220; color: #e6edf7; font-family: Arial, sans-serif; }
+    h1 { font-size: 15px; margin: 0 0 10px 0; color: #00d4aa; }
+    #verdict { border: 3px solid #9ca3af; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 10px; }
+    #verdict-word { font-size: 28px; font-weight: bold; }
+    #score { font-size: 13px; margin-top: 4px; }
+    #url { font-size: 11px; color: #9ca3af; word-break: break-all; margin-bottom: 8px; }
+    #action { font-size: 13px; margin-bottom: 6px; }
+    ul { margin: 4px 0 10px 18px; padding: 0; font-size: 12px; }
+    h2 { font-size: 13px; margin: 12px 0 4px 0; }
+    .item { font-size: 11px; padding: 3px 0; border-bottom: 1px solid #1f2a44; word-break: break-all; }
+    .note { font-size: 10px; color: #9ca3af; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>COGNISAFE Browser Guardian</h1>
+  <div id="verdict">
+    <div id="verdict-word">...</div>
+    <div id="score"></div>
+  </div>
+  <div id="url"></div>
+  <div id="action"></div>
+  <ul id="reasons"></ul>
+  <h2>Recent scans</h2>
+  <div id="history"></div>
+  <div class="note">This version warns you after a page loads. It does not block sites.</div>
+  <script src="popup.js"></script>
+</body>
+</html>
