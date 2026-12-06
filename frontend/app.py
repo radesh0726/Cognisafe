@@ -7,7 +7,20 @@ import pandas as pd
 import requests
 import streamlit as st
 
-API_URL = "http://127.0.0.1:8000"
+import os
+
+
+def _setting(name, default=""):
+    value = os.environ.get(name)
+    if value:
+        return value
+    try:
+        return st.secrets[name]
+    except Exception:
+        return default
+
+
+API_URL = _setting("COGNISAFE_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 VERDICT_COLORS = {
     "SAFE": "#22c55e",
@@ -414,7 +427,7 @@ def show_model_performance():
             st.caption("• " + str(note))
         with st.expander("All saved details for the message model"):
             st.json(text_data)
-            
+
 def show_qr_shield():
     st.title("📷 QR Shield")
     st.caption("Upload a photo or screenshot of a QR code. COGNISAFE checks the link before you open it.")
