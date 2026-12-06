@@ -25,3 +25,4 @@ ucimlrepo
 xgboost
 scikit-learn
 joblibs
+opencv-python-headless
